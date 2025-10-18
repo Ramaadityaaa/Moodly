@@ -1,3 +1,4 @@
+import React from 'react'; // <-- TAMBAHKAN BARIS INI
 import { Routes, Route, Navigate, Outlet, useLocation } from "react-router-dom";
 import Onboarding from "./Onboarding.jsx";
 import LoginPage from "./LoginPage.jsx";
@@ -8,7 +9,7 @@ import ResetPassword from "./ResetPassword.jsx";
 import HomePage from "./pages/HomePage.jsx";
 import BottomNav from "./components/BottomNav.jsx";
 import CompleteAddressPage from "./AddressPage.jsx";
-import CreatePasswordPage from "./CreatePasswordPage.jsx"; 
+import CreatePasswordPage from "./CreatePasswordPage.jsx";
 
 
 // Layout untuk menempelkan BottomNav hanya di tab utama
@@ -56,7 +57,7 @@ export default function App() {
 
 
       {/* Tambahkan route untuk AddressPage */}
-      <Route path="/address" element={<CompleteAddressPage />} />  {/* Menambahkan route ini */}
+      <Route path="/address" element={<CompleteAddressPage />} />
 
       {/* Default & fallback: SELALU ke onboarding */}
       <Route path="/" element={<Navigate to="/onboarding" replace />} />
@@ -64,3 +65,4 @@ export default function App() {
     </Routes>
   );
 }
+

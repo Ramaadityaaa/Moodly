@@ -1,9 +1,9 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 
 // Data untuk konten slide (tidak ada perubahan)
 const slides = [
-  { image: "/images/3.png", title: "MOODLY", description: null }, // Tambahkan title untuk halaman 1
+  { image: "/images/3.png", title: "MOODLY", description: null },
   { image: "/images/4.png", title: "Aplikasi Moodly", description: "Aplikasi Moodly mendengarkan keluh kesah Anda melalui chat, voice call, atau video meeting." },
   { image: "/images/2.png", title: "Pendampingan Psikolog", description: "Psikolog membantu mengatasi masalah emosional dan menjaga kesehatan mental agar Anda lebih siap menghadapi tantangan hidup." },
   { image: "/images/1.png", title: "Catatan Harian", description: "Psikolog membantu Anda memahami dan mengelola emosi, serta menjaga kesehatan mental untuk menghadapi tantangan hidup." },
@@ -29,7 +29,7 @@ export default function Onboarding() {
 
 
   // Lebar untuk area konten biru, disamakan dengan halaman register.
-  const contentWidth = "max-w-md"; // Diubah dari max-w-sm
+  const contentWidth = "max-w-md";
 
   // Layar terakhir (Masuk/Daftar) - REVISI
   if (step === slides.length) {
@@ -79,10 +79,10 @@ export default function Onboarding() {
         <main className="flex-grow flex flex-col justify-center items-center text-center">
             {/* Halaman terakhir onboarding: Teks di atas gambar */}
             {isLastOnboardingSlide && (
-                 <>
-                    <h2 className="text-2xl font-bold mb-3">{currentSlide.title}</h2>
-                    <p className="max-w-xs text-center mb-8">{currentSlide.description}</p>
-                 </>
+                <>
+                  <h2 className="text-2xl font-bold mb-3">{currentSlide.title}</h2>
+                  <p className="max-w-xs text-center mb-8">{currentSlide.description}</p>
+                </>
             )}
             
             <img src={currentSlide.image} alt="Ilustrasi" className="w-[250px] mx-auto" />
@@ -94,10 +94,10 @@ export default function Onboarding() {
 
             {/* Halaman 2 & 3: Teks di bawah gambar */}
             {step > 0 && !isLastOnboardingSlide && (
-                 <div className="mt-8">
-                    <h2 className="text-2xl font-bold mb-3">{currentSlide.title}</h2>
-                    <p className="max-w-xs text-center">{currentSlide.description}</p>
-                 </div>
+                <div className="mt-8">
+                  <h2 className="text-2xl font-bold mb-3">{currentSlide.title}</h2>
+                  <p className="max-w-xs text-center">{currentSlide.description}</p>
+                </div>
             )}
         </main>
         
@@ -119,9 +119,9 @@ export default function Onboarding() {
             
             {/* Tombol Mulai (hanya di slide terakhir onboarding) */}
             {isLastOnboardingSlide && (
-                 <button className="w-full bg-white text-sky-500 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors" onClick={next}>
-                    Mulai
-                 </button>
+                <button className="w-full bg-white text-sky-500 py-3 rounded-full font-bold text-lg hover:bg-gray-100 transition-colors" onClick={next}>
+                  Mulai
+                </button>
             )}
 
             {/* Tombol Next & Lewati (hanya untuk slide 2 & 3) */}
@@ -144,11 +144,12 @@ export default function Onboarding() {
   );
 }
 
-// Komponen ikon (tidak ada perubahan)
+// Komponen ikon (sudah diperbaiki)
 function ArrowIcon() {
   return (
-    <svg width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" strokeWidth="3">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3">
       <path d="M9 18l6-6-6-6" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
+
